@@ -75,7 +75,7 @@
                 <input type="hidden" name="fileUrl" value="@Model.FileUrl" />
                 <div class="mb-3">
                     <label>رقم الصفحة : </label>
-                    <input type="number" name="pageNumber" min="1" max="@pageCount" class="form-control" required />
+                    <input type="number" name="pageNumber" min="1" max="@(pageCount + 1)" class="form-control" required />
                 </div>
                 <div class="mb-3">
                     <label>اختر صوره او ملف : </label>
@@ -120,6 +120,6 @@
             document.getElementById('deletePageNumberDisplay').textContent = page;
         });
 
-     
+
     </script>
 }
