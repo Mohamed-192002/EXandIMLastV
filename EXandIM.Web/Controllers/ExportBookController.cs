@@ -512,6 +512,11 @@ namespace EXandIM.Web.Controllers
                 // 5. Total Count
                 var recordsTotal = (await multi.ReadAsync<int>()).FirstOrDefault();
 
+                var activities = (await multi.ReadAsync<(int BookId, int ActivityId, string ActivityName)>()).ToList();
+                var activitiesDict = activities
+                    .GroupBy(a => a.BookId)
+                    .ToDictionary(g => g.Key, g => g.ToList());
+                
                 // ربط الكيانات الفرعية بالكتب
                 foreach (var book in books)
                 {
@@ -521,6 +526,19 @@ namespace EXandIM.Web.Controllers
                     book.Circle = books.FirstOrDefault(b => b.Id == book.Id)?.Circle;
                     book.Teams = teams.Where(t => t.BookId == book.Id).Select(t => t.TeamName).ToList();
 
+                    if (activitiesDict.TryGetValue(book.Id, out var acts))
+                    {
+                        book.Activities = acts
+                            .Select(a => new ActivityDto
+                            {
+                                Id = a.ActivityId,
+                                Title = a.ActivityName
+                            }).ToList();
+                    }
+                    else
+                    {
+                        book.Activities = new List<ActivityDto>();
+                    }
                 }
 
                 return new ExportBookResult

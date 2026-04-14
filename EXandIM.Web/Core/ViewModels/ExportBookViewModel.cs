@@ -27,7 +27,13 @@ namespace EXandIM.Web.Core.ViewModels
         public string? ReferToBookNumber { get; set; }
         public DateTime? ReferDate { get; set; }
         public bool IsHidden { get; set; }
+        public List<ActivityDto>? Activities { get; set; } = [];
 
+    }
+    public class ActivityDto
+    {
+        public int Id { get; set; } = 0;
+        public string Title { get; set; } = string.Empty;
     }
     public class BookFileDisplay
     {

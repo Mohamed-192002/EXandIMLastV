@@ -30,6 +30,31 @@
     }
     columns.push({ "data": "referenceNumber", "name": "ReferenceNumber" });
     columns.push({
+        "data": "activities",
+        "name": "Activities",
+        "orderable": false,
+        render: function (data, type, row) {
+
+            if (Array.isArray(data) && data.length > 0) {
+
+                var list = '<ul>';
+
+                data.forEach(function (item) {
+                    list += `<li>
+                            <a href="/Activity/Details/${item.id}" target="_blank">
+                                ${item.title}
+                            </a>
+                         </li>`;
+                });
+
+                list += '</ul>';
+                return list;
+            }
+
+            return '';
+        }
+    });
+    columns.push({
         "name": "Passed",
         "className": "text-center",
         "render": function (data, type, row) {
@@ -37,6 +62,7 @@
             return `<span class="badge ${badgeClass}">${row.passed ? "منجزة" : "في االانتظار"}</span>`;
         }
     });
+
     columns.push({
         "data": "entities", "name": "Entities", "orderable": true,
         render: function (data, type, row) {

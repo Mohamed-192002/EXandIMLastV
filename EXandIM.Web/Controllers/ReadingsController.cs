@@ -464,6 +464,11 @@ namespace EXandIM.Web.Controllers
                 // 6. Total Count
                 var recordsTotal = (await multi.ReadAsync<int>()).FirstOrDefault();
 
+                var activities = (await multi.ReadAsync<(int ReadingId, int ActivityId, string ActivityName)>()).ToList();
+                var activitiesDict = activities
+                    .GroupBy(a => a.ReadingId)
+                    .ToDictionary(g => g.Key, g => g.ToList());
+
                 // Map related data to readings
                 foreach (var reading in readings)
                 {
@@ -481,6 +486,19 @@ namespace EXandIM.Web.Controllers
                         .Where(e => e.ReadingId == reading.Id)
                         .Select(e => e.SecondSubEntityName)
                         .ToList();
+                    if (activitiesDict.TryGetValue(reading.Id, out var acts))
+                    {
+                        reading.Activities = acts
+                            .Select(a => new ActivityDto
+                            {
+                                Id = a.ActivityId,
+                                Title = a.ActivityName
+                            }).ToList();
+                    }
+                    else
+                    {
+                        reading.Activities = new List<ActivityDto>();
+                    }
                 }
 
                 return new ReadingResult

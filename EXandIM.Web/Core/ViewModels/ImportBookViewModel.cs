@@ -27,5 +27,7 @@
         public bool Passed { get; set; }
         public bool IsHidden { get; set; }
 
+        public List<ActivityDto>? Activities { get; set; } = [];
+
     }
 }
