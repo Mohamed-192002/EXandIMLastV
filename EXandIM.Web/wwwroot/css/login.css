@@ -853,3 +853,17 @@ body {
     .mock *, .mock *::before, .mock *::after { animation: none !important; }
     .m-card.moving, .toast { display: none; }
 }
+
+/* Browser autofill paints fields pale blue – repaint with the theme colours */
+.control input:-webkit-autofill,
+.control input:-webkit-autofill:hover,
+.control input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--field) inset !important;
+    -webkit-text-fill-color: var(--ink) !important;
+    caret-color: var(--ink);
+    transition: background-color 9999s ease-out 0s;
+}
+
+.control input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--surface) inset, 0 0 0 4px rgba(31, 79, 163, .12) !important;
+}

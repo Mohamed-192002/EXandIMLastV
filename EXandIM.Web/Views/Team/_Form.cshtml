@@ -1,6 +1,5 @@
 ﻿@model TeamFormViewModel
 
-
 <form asp-action="@(Model?.Id > 0 ? "Edit" : "Create")"
       data-ajax-method="post"
       data-ajax="true"
@@ -12,33 +11,27 @@
     {
         <input type="hidden" asp-for="Id" />
     }
-    <div class="mb-5">
-        <div class="form-floating mb-2">
-            <select style="height: 60px;" class="form-select form-select-solid js-select2" data-placeholder="اختار جهه" asp-for="CircleId" asp-items="@Model.Circles">
-                <option value="">اختار دائره</option>
-            </select>
-            <label asp-for="CircleId"></label>
-        </div>
+
+    <div class="modal-field">
+        <label class="form-label required" asp-for="CircleId"></label>
+        <select class="form-select form-select-solid" data-placeholder="اختار دائره" asp-for="CircleId" asp-items="@Model.Circles">
+            <option value="">اختار دائره</option>
+        </select>
         <span asp-validation-for="CircleId" class="text-danger d-block"></span>
     </div>
-    <div class="mb-5">
-        <div class="form-floating mb-2">
-            <input type="text" class="form-control" placeholder="Name" asp-for="Name" />
-            <label style="margin-right:30px" asp-for="Name"></label>
-        </div>
+
+    <div class="modal-field">
+        <label class="form-label required" asp-for="Name"></label>
+        <input type="text" class="form-control form-control-solid" placeholder="@Html.DisplayNameFor(m => m.Name)" asp-for="Name" />
         <span asp-validation-for="Name" class="text-danger d-block"></span>
     </div>
 
-    <div class="mb-5">
-        <div class="mb-2">
-            <label asp-for="AcceptArchive" class="form-check form-switch form-check-custom form-check-solid" style="margin-right: 20px; margin-bottom: 20px;">
-                <span class="form-check-label fw-semibold">
-                    يمكنه استلام الوارد من خارج الدائره؟
-                </span>
-                <input asp-for="AcceptArchive" class="form-check-input" type="checkbox" style="height: 20px;">
-            </label>
-        </div>
-    </div>
-  
+    <label class="switch-row" asp-for="AcceptArchive">
+        <span class="switch-text">يمكنه استلام الوارد من خارج الدائره؟</span>
+        <span class="form-check form-switch form-check-custom form-check-solid">
+            <input asp-for="AcceptArchive" class="form-check-input w-50px h-25px" type="checkbox">
+        </span>
+    </label>
+
     <partial name="_ModalFooter" />
 </form>

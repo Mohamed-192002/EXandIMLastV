@@ -1,253 +1,391 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using EXandIM.Web.Core
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "لوحة التحكم";
+    var arabic = new System.Globalization.CultureInfo("ar-IQ");
+    var hour = DateTime.Now.Hour;
+    var greeting = hour < 12 ? "صباح الخير" : "مساء الخير";
+    bool Can(string role) => User.IsInRole(role) || Model.IsSuperAdmin;
+
+    var totalPassed = Model.Import.Passed + Model.Export.Passed + Model.Readings.Passed;
+    var totalPending = Model.Import.Pending + Model.Export.Pending + Model.Readings.Pending;
+    var topEntityMax = Model.TopEntities.Count > 0 ? Model.TopEntities.Max(e => e.Count) : 1;
+
+    var kpis = new[]
+    {
+        new { Key = "import",  Title = "الكتب الواردة", Stat = Model.Import,   Controller = "ImportBook", Role = AppRoles.CanViewImport,
+              Icon = "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" },
+        new { Key = "export",  Title = "الكتب الصادرة", Stat = Model.Export,   Controller = "ExportBook", Role = AppRoles.CanViewExport,
+              Icon = "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" },
+        new { Key = "reading", Title = "المطالعات",     Stat = Model.Readings, Controller = "Readings",   Role = AppRoles.CanViewReading,
+              Icon = "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" }
+    };
 }
 
-<div class="d-flex flex-column flex-column-fluid  container-fluid ">
+@section Styles {
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
 
-    <!--begin::Post-->
-    <div class="content flex-column-fluid" id="kt_content">
-        <!--begin::Row-->
-        <div class="">
-            <!--begin::Col-->
-            <div class="row justify-content-between">
-                <a asp-controller="ImportBook" class="card col-5 h-150px bgi-no-repeat bgi-size-cover bgi-position-y-center h-150px mb-5 mb-lg-10">
-                    <!--begin::Header-->
-                    <div class="card-header pt-5">
-                        <!--begin::Title-->
-                        <div class="card-title col-12 d-flex flex-column">
-                            <!--begin::Info-->
-                            <div class="align-items-center col-12 d-flex justify-content-center">
-                                <!--begin::Amount-->
-                                <div class="col-6 fs-2hx fw-bold lh-1 ls-n2 me-2 text-gray-900">وارد</div>
-                                <div id="importNum" class="col-6 fs-2hx fw-bold lh-1 ls-n2 me-2 text-gray-900">0</div>
-                                <!--end::Amount-->
-                            </div>
-                            <!--end::Info-->
-                        </div>
-                        <!--end::Title-->
-                    </div>
-                    <!--end::Header-->
-                    <!--begin::Card body-->
-                    <div class="card-body pt-2 pb-4 d-flex align-items-center">
-                        <!--begin::Labels-->
-                        <div class="d-flex flex-column content-justify-center w-100">
-                            <!--begin::Label-->
-                            <div class="d-flex fs-6 fw-semibold align-items-center">
-                                <!--begin::Bullet-->
-                                <div class="bullet w-8px h-6px rounded-2 bg-primary me-3"></div>
-                                <!--end::Bullet-->
-                                <!--begin::Label-->
-                                <div class="text-gray-500 flex-grow-1 me-4">منجزه</div>
-                                <!--end::Label-->
-                                <!--begin::Stats-->
-                                <div id="importNumPassed" class="fw-bolder text-gray-700 text-xxl-end">0</div>
-                                <!--end::Stats-->
-                            </div>
-                            <!--end::Label-->
-                            <!--begin::Label-->
-                            <div class="d-flex fs-6 fw-semibold align-items-center my-3">
-                                <!--begin::Bullet-->
-                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div>
-                                <!--end::Bullet-->
-                                <!--begin::Label-->
-                                <div class="text-gray-500 flex-grow-1 me-4">فى الانتظار</div>
-                                <!--end::Label-->
-                                <!--begin::Stats-->
-                                <div id="importNumUnPassed" class="fw-bolder text-gray-700 text-xxl-end">0</div>
-                                <!--end::Stats-->
-                            </div>
-                            <!--end::Label-->
-                        </div>
-                        <!--end::Labels-->
-                    </div>
-                    <!--end::Card body-->
-                </a>
-                <a asp-controller="ExportBook" class="card col-5 h-150px bgi-no-repeat bgi-size-cover bgi-position-y-center h-150px mb-5 mb-lg-10">
-                    <!--begin::Header-->
-                    <div class="card-header pt-5">
-                        <!--begin::Title-->
-                        <div class="card-title col-12 d-flex flex-column">
-                            <!--begin::Info-->
-                            <div class="align-items-center col-12 d-flex justify-content-center">
-                                <!--begin::Amount-->
-                                <div class="col-6 fs-2hx fw-bold lh-1 ls-n2 me-2 text-gray-900">صادر</div>
-                                <div id="exportNum" class="col-6 fs-2hx fw-bold lh-1 ls-n2 me-2 text-gray-900">0</div>
-                                <!--end::Amount-->
-                            </div>
-                            <!--end::Info-->
-                        </div>
-                        <!--end::Title-->
-                    </div>
-                    <!--end::Header-->
-                    <!--begin::Card body-->
-                    <div class="card-body pt-2 pb-4 d-flex align-items-center">
-                        <!--begin::Labels-->
-                        <div class="d-flex flex-column content-justify-center w-100">
-                            <!--begin::Label-->
-                            <div class="d-flex fs-6 fw-semibold align-items-center">
-                                <!--begin::Bullet-->
-                                <div class="bullet w-8px h-6px rounded-2 bg-primary me-3"></div>
-                                <!--end::Bullet-->
-                                <!--begin::Label-->
-                                <div class="text-gray-500 flex-grow-1 me-4">منجزه</div>
-                                <!--end::Label-->
-                                <!--begin::Stats-->
-                                <div id="exportNumPassed" class="fw-bolder text-gray-700 text-xxl-end">0</div>
-                                <!--end::Stats-->
-                            </div>
-                            <!--end::Label-->
-                            <!--begin::Label-->
-                            <div class="d-flex fs-6 fw-semibold align-items-center my-3">
-                                <!--begin::Bullet-->
-                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div>
-                                <!--end::Bullet-->
-                                <!--begin::Label-->
-                                <div class="text-gray-500 flex-grow-1 me-4">فى الانتظار</div>
-                                <!--end::Label-->
-                                <!--begin::Stats-->
-                                <div id="exportNumUnPassed" class="fw-bolder text-gray-700 text-xxl-end">0</div>
-                                <!--end::Stats-->
-                            </div>
-                            <!--end::Label-->
-                        </div>
-                        <!--end::Labels-->
-                    </div>
-                    <!--end::Card body-->
-                </a>
-                </div>
-            <div class="row justify-content-between">
-                <a asp-controller="Readings" class="card col-5 h-150px bgi-no-repeat bgi-size-cover bgi-position-y-center h-150px mb-5 mb-lg-10">
-                    <!--begin::Header-->
-                    <div class="card-header pt-5">
-                        <!--begin::Title-->
-                        <div class="card-title col-12 d-flex flex-column">
-                            <!--begin::Info-->
-                            <div class="align-items-center col-12 d-flex justify-content-center">
-                                <!--begin::Amount-->
-                                <div class="col-6 fs-2hx fw-bold lh-1 ls-n2 me-2 text-gray-900">مطالعه</div>
-                                <div id="readingsNum" class="col-6 fs-2hx fw-bold lh-1 ls-n2 me-2 text-gray-900">0</div>
-                                <!--end::Amount-->
-                            </div>
-                            <!--end::Info-->
-                        </div>
-                        <!--end::Title-->
-                    </div>
-                    <!--end::Header-->
-                    <!--begin::Card body-->
-                    <div class="card-body pt-2 pb-4 d-flex align-items-center">
-                        <!--begin::Labels-->
-                        <div class="d-flex flex-column content-justify-center w-100">
-                            <!--begin::Label-->
-                            <div class="d-flex fs-6 fw-semibold align-items-center">
-                                <!--begin::Bullet-->
-                                <div class="bullet w-8px h-6px rounded-2 bg-primary me-3"></div>
-                                <!--end::Bullet-->
-                                <!--begin::Label-->
-                                <div class="text-gray-500 flex-grow-1 me-4">منجزه</div>
-                                <!--end::Label-->
-                                <!--begin::Stats-->
-                                <div id="readingsNumPassed" class="fw-bolder text-gray-700 text-xxl-end">0</div>
-                                <!--end::Stats-->
-                            </div>
-                            <!--end::Label-->
-                            <!--begin::Label-->
-                            <div class="d-flex fs-6 fw-semibold align-items-center my-3">
-                                <!--begin::Bullet-->
-                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div>
-                                <!--end::Bullet-->
-                                <!--begin::Label-->
-                                <div class="text-gray-500 flex-grow-1 me-4">فى الانتظار</div>
-                                <!--end::Label-->
-                                <!--begin::Stats-->
-                                <div id="readingsNumUnPassed" class="fw-bolder text-gray-700 text-xxl-end">0</div>
-                                <!--end::Stats-->
-                            </div>
-                            <!--end::Label-->
-                        </div>
-                        <!--end::Labels-->
-                    </div>
-                    <!--end::Card body-->
-                </a>
-                <a asp-controller="Activity" class="card col-5 h-150px bgi-no-repeat bgi-size-cover bgi-position-y-center h-150px mb-5 mb-lg-10">
-                    <!--begin::Header-->
-                    <div class="card-header pt-5">
-                        <!--begin::Title-->
-                        <div class="card-title col-12 d-flex flex-column">
-                            <!--begin::Info-->
-                            <div class="align-items-center col-12 d-flex justify-content-center">
-                                <!--begin::Amount-->
-                                <div class="col-6 fs-2hx fw-bold lh-1 ls-n2 me-2 text-gray-900">سلسله</div>
-                                <div id="activityNum" class="col-6 fs-2hx fw-bold lh-1 ls-n2 me-2 text-gray-900">0</div>
-                                <!--end::Amount-->
-                            </div>
-                            <!--end::Info-->
-                        </div>
-                        <!--end::Title-->
-                    </div>
-                    <!--end::Header-->
-                    <!--begin::Card body-->
-                    <div class="card-body pt-2 pb-4 d-flex align-items-center">
-                        <!--begin::Labels-->
-                        <div class="d-flex flex-column content-justify-center w-100">
-                            <!--begin::Label-->
-                            <div class="d-flex fs-6 fw-semibold align-items-center">
-                                <!--begin::Bullet-->
-                                <div class="bullet w-8px h-6px rounded-2 bg-primary me-3"></div>
-                                <!--end::Bullet-->
-                                <!--begin::Label-->
-                                <div class="text-gray-500 flex-grow-1 me-4">منجزه</div>
-                                <!--end::Label-->
-                                <!--begin::Stats-->
-                                <div class="fw-bolder text-gray-700 text-xxl-end">----</div>
-                                <!--end::Stats-->
-                            </div>
-                            <!--end::Label-->
-                            <!--begin::Label-->
-                            <div class="d-flex fs-6 fw-semibold align-items-center my-3">
-                                <!--begin::Bullet-->
-                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div>
-                                <!--end::Bullet-->
-                                <!--begin::Label-->
-                                <div class="text-gray-500 flex-grow-1 me-4">فى الانتظار</div>
-                                <!--end::Label-->
-                                <!--begin::Stats-->
-                                <div class="fw-bolder text-gray-700 text-xxl-end">----</div>
-                                <!--end::Stats-->
-                            </div>
-                            <!--end::Label-->
-                        </div>
-                        <!--end::Labels-->
-                    </div>
-                    <!--end::Card body-->
-                </a>
+<div class="dash">
 
+    <!-- ===== Hero ===== -->
+    <section class="dash-hero dash-in">
+        <div class="hero-text">
+            <span class="hero-date">@DateTime.Now.ToString("dddd، d MMMM yyyy", arabic)</span>
+            <h1>@greeting، @Model.UserFullName 👋</h1>
+            <p>هذا ملخص نشاط قسم الارشفة و التدقيق الالكتروني</p>
+
+            <div class="hero-actions">
+                @if (Can(AppRoles.CanCreateImport))
+                {
+                    <a asp-controller="ImportBook" asp-action="Create" class="hero-btn primary">
+                        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg> كتاب وارد جديد
+                    </a>
+                }
+                @if (Can(AppRoles.CanCreateExport))
+                {
+                    <a asp-controller="ExportBook" asp-action="Create" class="hero-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg> كتاب صادر جديد
+                    </a>
+                }
+                @if (Can(AppRoles.CanCreateReading))
+                {
+                    <a asp-controller="Readings" asp-action="Create" class="hero-btn">
+                        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg> مطالعة جديدة
+                    </a>
+                }
             </div>
-            <!--end::Col-->
         </div>
-        <!--end::Row-->
-    </div>
-    <!--end::Post-->
 
+        <div class="hero-chips">
+            <div class="chip">
+                <span class="chip-ico gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+                <div><b class="count" data-to="@Model.TodayCount">0</b><small>مسجل اليوم</small></div>
+            </div>
+            <a class="chip" asp-controller="ImportBook" asp-action="AllImportUnAccepted">
+                <span class="chip-ico red"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg></span>
+                <div><b class="count" data-to="@Model.ImportAwaitingAcceptance">0</b><small>وارد بانتظار القبول</small></div>
+            </a>
+            <div class="chip">
+                <span class="chip-ico teal"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></span>
+                <div><b class="count" data-to="@Model.ReferredBooks">0</b><small>كتب محالة</small></div>
+            </div>
+            <a class="chip" asp-controller="Activity" asp-action="Index">
+                <span class="chip-ico blue"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></svg></span>
+                <div><b class="count" data-to="@Model.Activities">0</b><small>سلاسل</small></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== KPI cards ===== -->
+    <section class="kpi-grid">
+        @for (var i = 0; i < kpis.Length; i++)
+        {
+            var k = kpis[i];
+            var trend = k.Stat.MonthTrendPercent;
+            <a class="kpi kpi-@k.Key dash-in" style="--d:@(i + 1)"
+               href="@(Can(k.Role) ? Url.Action("Index", k.Controller) : "#")">
+                <div class="kpi-head">
+                    <span class="kpi-ico"><svg viewBox="0 0 24 24"><path d="@k.Icon" /></svg></span>
+                    <span class="kpi-title">@k.Title</span>
+                    @if (trend.HasValue)
+                    {
+                        <span class="trend @(trend >= 0 ? "up" : "down")" title="مقارنة بالشهر الماضي">
+                            @(trend >= 0 ? "▲" : "▼") @Math.Abs(trend.Value)%
+                        </span>
+                    }
+                </div>
+
+                <div class="kpi-total count" data-to="@k.Stat.Total">0</div>
+                <div class="kpi-sub">هذا الشهر: <b>@k.Stat.ThisMonth</b> · الشهر الماضي: <b>@k.Stat.LastMonth</b></div>
+
+                <div class="kpi-progress">
+                    <div class="bar"><span style="--w:@(k.Stat.CompletionPercent)%"></span></div>
+                    <span class="pct">@k.Stat.CompletionPercent%</span>
+                </div>
+
+                <div class="kpi-split">
+                    <span><i class="dot ok"></i>منجزة <b>@k.Stat.Passed</b></span>
+                    <span><i class="dot wait"></i>في الانتظار <b>@k.Stat.Pending</b></span>
+                </div>
+            </a>
+        }
+    </section>
+
+    <!-- ===== Charts ===== -->
+    <section class="dash-row">
+        <div class="dash-card span-8 dash-in" style="--d:4">
+            <div class="dash-card-head">
+                <div>
+                    <h3>الحركة الشهرية</h3>
+                    <small>الوارد والصادر والمطالعات حسب الشهر</small>
+                </div>
+                <div class="seg" id="trendSwitch">
+                    @foreach (var t in Model.Trends)
+                    {
+                        <button type="button" data-key="@t.Key" class="@(t.Key == Model.DefaultTrendKey ? "active" : "")">@t.Title</button>
+                    }
+                </div>
+            </div>
+            <div class="trend-totals" id="trendTotals"></div>
+            <div id="trendChart" class="chart-box"></div>
+        </div>
+
+        <div class="dash-card span-4 dash-in" style="--d:5">
+            <div class="dash-card-head">
+                <div>
+                    <h3>حالة الانجاز</h3>
+                    <small>كل الكتب والمطالعات</small>
+                </div>
+            </div>
+            <div id="statusChart" class="chart-box"></div>
+            <div class="status-legend">
+                <div><i class="dot ok"></i>منجزة <b>@totalPassed</b></div>
+                <div><i class="dot wait"></i>في الانتظار <b>@totalPending</b></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Lists ===== -->
+    <section class="dash-row">
+        <div class="dash-card span-6 dash-in" style="--d:6">
+            <div class="dash-card-head">
+                <div>
+                    <h3>كتب متأخرة بانتظار الانجاز</h3>
+                    <small>الأقدم أولا</small>
+                </div>
+            </div>
+            @if (Model.OldestPending.Count == 0)
+            {
+                <div class="empty">🎉 لا توجد كتب متأخرة</div>
+            }
+            else
+            {
+                <ul class="pending-list">
+                    @foreach (var b in Model.OldestPending)
+                    {
+                        var level = b.DaysWaiting > 30 ? "high" : b.DaysWaiting > 7 ? "mid" : "low";
+                        <li>
+                            <a href="@Url.Action("Details", b.IsExport ? "ExportBook" : "ImportBook", new { id = b.Id })">
+                                <span class="tag @(b.IsExport ? "export" : "import")">@(b.IsExport ? "صادر" : "وارد")</span>
+                                <span class="p-main">
+                                    <b>@b.Title</b>
+                                    <small>رقم @b.BookNumber · @(b.SideEntity ?? "—")</small>
+                                </span>
+                                <span class="days @level">@b.DaysWaiting يوم</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="dash-card span-6 dash-in" style="--d:7">
+            <div class="dash-card-head">
+                <div>
+                    <h3>أكثر الجهات تعاملا</h3>
+                    <small>حسب عدد الكتب</small>
+                </div>
+            </div>
+            @if (Model.TopEntities.Count == 0)
+            {
+                <div class="empty">لا توجد بيانات بعد</div>
+            }
+            else
+            {
+                <ul class="rank-list">
+                    @for (var i = 0; i < Model.TopEntities.Count; i++)
+                    {
+                        var e = Model.TopEntities[i];
+                        <li style="--i:@i">
+                            <span class="rank">@(i + 1)</span>
+                            <span class="r-main">
+                                <span class="r-top"><b>@e.Name</b><em>@e.Count</em></span>
+                                <span class="r-bar"><span style="--w:@(e.Count * 100 / topEntityMax)%"></span></span>
+                            </span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </section>
+
+    <!-- ===== Recent books ===== -->
+    <section class="dash-card dash-in" style="--d:8">
+        <div class="dash-card-head">
+            <div>
+                <h3>أحدث الكتب</h3>
+                <small>آخر ما تم تسجيله في النظام</small>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table dash-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>النوع</th>
+                        <th>الرقم</th>
+                        <th>العنوان</th>
+                        <th>الجهة</th>
+                        <th>التاريخ</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model.RecentBooks)
+                    {
+                        <tr onclick="location.href='@Url.Action("Details", b.IsExport ? "ExportBook" : "ImportBook", new { id = b.Id })'">
+                            <td><span class="tag @(b.IsExport ? "export" : "import")">@(b.IsExport ? "صادر" : "وارد")</span></td>
+                            <td class="fw-bold">@b.BookNumber</td>
+                            <td class="t-title">@b.Title</td>
+                            <td>@(b.SideEntity ?? "—")</td>
+                            <td>@b.BookDate.ToString("yyyy/MM/dd")</td>
+                            <td>
+                                <span class="state @(b.Passed ? "ok" : "wait")">@(b.Passed ? "منجز" : "في الانتظار")</span>
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.RecentBooks.Count == 0)
+                    {
+                        <tr><td colspan="6" class="empty">لا توجد كتب بعد</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===== System (SuperAdmin) ===== -->
+    @if (Model.IsSuperAdmin)
+    {
+        var sys = new[]
+        {
+            new { Title = "المستخدمين", Count = Model.UsersCount, Controller = "User" },
+            new { Title = "الاقسام", Count = Model.TeamsCount, Controller = "Team" },
+            new { Title = "الدوائر", Count = Model.CirclesCount, Controller = "Circle" },
+            new { Title = "الجهات", Count = Model.EntitiesCount, Controller = "Entity" },
+            new { Title = "الأرقام المرجعية", Count = Model.ReferenceNumbersCount, Controller = "ReferenceNumber" }
+        };
+        <section class="sys-grid dash-in" style="--d:9">
+            @foreach (var s in sys)
+            {
+                <a class="sys-item" asp-controller="@s.Controller" asp-action="Index">
+                    <b class="count" data-to="@s.Count">0</b>
+                    <span>@s.Title</span>
+                </a>
+            }
+        </section>
+    }
 </div>
+
 @section Scripts {
     <script>
-        $(document).ready(function () {
-            $.ajax({
-                url: '/Home/GetCounts',
-                type: 'GET',
-                success: function (data) {
-                    $('#importNum').text(data.importNum);
-                    $('#importNumPassed').text(data.importNumPassed);
-                    $('#importNumUnPassed').text(data.importNumUnPassed);
-                    $('#exportNum').text(data.exportNum);
-                    $('#exportNumPassed').text(data.exportNumPassed);
-                    $('#exportNumUnPassed').text(data.exportNumUnPassed);
-                    $('#readingsNum').text(data.readingsNum);
-                    $('#readingsNumPassed').text(data.readingsNumPassed);
-                    $('#readingsNumUnPassed').text(data.readingsNumUnPassed);
-                    $('#activityNum').text(data.activityNum);
+        (function () {
+            // ---- Count-up numbers ----
+            document.querySelectorAll('.dash .count').forEach(function (el) {
+                var to = parseInt(el.dataset.to, 10) || 0, start = null, dur = 1100;
+                function step(ts) {
+                    if (!start) start = ts;
+                    var p = Math.min((ts - start) / dur, 1);
+                    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+                    if (p < 1) requestAnimationFrame(step);
                 }
+                requestAnimationFrame(step);
             });
-        });
+
+            if (typeof ApexCharts === 'undefined') return;
+
+            var css = function (name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); };
+            var isDark = function () { return document.documentElement.getAttribute('data-theme') === 'dark'; };
+            var font = 'Cairo, "Segoe UI", Tahoma, sans-serif';
+
+            var periods = @Json.Serialize(Model.Trends);
+            var current = periods.find(function (p) { return p.key === '@Model.DefaultTrendKey'; }) || periods[0];
+
+            // RTL: time runs right-to-left, so the chart arrays are reversed
+            function rev(a) { return a.slice().reverse(); }
+
+            function seriesOf(p) {
+                return [
+                    { name: 'وارد', data: rev(p.import) },
+                    { name: 'صادر', data: rev(p.export) },
+                    { name: 'مطالعات', data: rev(p.readings) }
+                ];
+            }
+
+            function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+
+            function renderTotals(p) {
+                document.getElementById('trendTotals').innerHTML =
+                    '<span class="tt import"><i></i>وارد <b>' + sum(p.import) + '</b></span>' +
+                    '<span class="tt export"><i></i>صادر <b>' + sum(p.export) + '</b></span>' +
+                    '<span class="tt reading"><i></i>مطالعات <b>' + sum(p.readings) + '</b></span>' +
+                    (p.total === 0 ? '<span class="tt-empty">لا توجد حركة في هذه الفترة</span>' : '');
+            }
+
+            function trendOptions() {
+                var labels = rev(current.labels), series = seriesOf(current);
+                var text = css('--kt-gray-600') || '#6b7489', grid = css('--kt-border-color') || '#e4e6ef';
+                return {
+                    chart: { type: 'area', height: 320, fontFamily: font, toolbar: { show: false }, zoom: { enabled: false },
+                             animations: { enabled: true, easing: 'easeinout', speed: 900 } },
+                    series: series,
+                    colors: ['#1f4fa3', '#c9a24a', '#2a8a8c'],
+                    stroke: { curve: 'smooth', width: 3 },
+                    fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: .35, opacityTo: .02, stops: [0, 95] } },
+                    dataLabels: { enabled: false },
+                    markers: { size: 0, hover: { size: 6 } },
+                    xaxis: { categories: labels, tickPlacement: 'on',
+                             labels: { rotate: 0, hideOverlappingLabels: true, trim: false, style: { colors: text, fontSize: '12px', fontWeight: 400 } },
+                             axisBorder: { show: false }, axisTicks: { show: false }, tooltip: { enabled: false } },
+                    yaxis: { opposite: true, min: 0, forceNiceScale: true,
+                             labels: { style: { colors: text, fontSize: '12px', fontWeight: 400 }, formatter: function (v) { return Math.round(v); } } },
+                    grid: { borderColor: grid, strokeDashArray: 4 },
+                    legend: { show: false },
+                    tooltip: { theme: isDark() ? 'dark' : 'light' }
+                };
+            }
+
+            function statusOptions() {
+                var text = css('--kt-gray-700') || '#3f4254';
+                return {
+                    chart: { type: 'donut', height: 260, fontFamily: font, animations: { speed: 900 } },
+                    series: [@totalPassed, @totalPending],
+                    labels: ['منجزة', 'في الانتظار'],
+                    colors: ['#1f9d6b', '#e6a23c'],
+                    stroke: { width: 3, colors: [css('--kt-card-bg') || '#fff'] },
+                    dataLabels: { enabled: false },
+                    legend: { show: false },
+                    plotOptions: { pie: { donut: { size: '72%', labels: { show: true,
+                        name: { color: text, fontSize: '13px', fontWeight: 400, offsetY: 18 },
+                        value: { color: text, fontSize: '26px', fontWeight: 600, offsetY: -18 },
+                        total: { show: true, label: 'نسبة الانجاز', color: text, fontSize: '13px', fontWeight: 400,
+                                 formatter: function () { var t = @(totalPassed + totalPending); return t ? Math.round(@totalPassed * 100 / t) + '%' : '0%'; } } } } } },
+                    tooltip: { theme: isDark() ? 'dark' : 'light' }
+                };
+            }
+
+            var trend = new ApexCharts(document.querySelector('#trendChart'), trendOptions());
+            var status = new ApexCharts(document.querySelector('#statusChart'), statusOptions());
+            trend.render();
+            status.render();
+            renderTotals(current);
+
+            // Period switch (last 12 months / years)
+            document.querySelectorAll('#trendSwitch button').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('#trendSwitch button').forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    current = periods.find(function (p) { return p.key === btn.dataset.key; });
+                    trend.updateOptions({ xaxis: { categories: rev(current.labels) } }, false, false);
+                    trend.updateSeries(seriesOf(current), true);
+                    renderTotals(current);
+                });
+            });
+
+            // Re-colour charts when the theme is switched
+            new MutationObserver(function () {
+                trend.updateOptions(trendOptions(), false, false);
+                status.updateOptions(statusOptions(), false, false);
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
     </script>
 }

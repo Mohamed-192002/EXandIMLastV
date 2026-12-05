@@ -1,0 +1,773 @@
+/* =====================================================================
+   System theme – navy & gold identity (matches the login page)
+   Loaded last in _Layout so it overrides the Metronic variables.
+   Light: :root / [data-theme=light]     Dark: html[data-theme=dark]
+   ===================================================================== */
+
+:root,
+[data-theme=light] {
+    --sys-navy-900: #0b1a33;
+    --sys-navy-800: #11264a;
+    --sys-navy-700: #1a3566;
+    --sys-gold: #c9a24a;
+    --sys-gold-soft: #e8d39c;
+
+    /* Font with proper Arabic support */
+    --bs-font-sans-serif: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+
+    /* Primary = navy blue */
+    --kt-primary: #1f4fa3;
+    --kt-primary-active: #183f84;
+    --kt-primary-light: #e8eef9;
+    --kt-primary-inverse: #ffffff;
+    --kt-primary-rgb: 31, 79, 163;
+    --bs-primary: #1f4fa3;
+    --bs-primary-rgb: 31, 79, 163;
+
+    --kt-link-color: #1f4fa3;
+    --kt-link-hover-color: #183f84;
+    --kt-component-active-bg: #1f4fa3;
+    --kt-component-hover-color: #1f4fa3;
+    --kt-component-checked-bg: #1f4fa3;
+
+    --kt-input-focus-border-color: #8fa9d6;
+    --kt-input-solid-bg-focus: #e8eef9;
+}
+
+html:not([data-theme=dark]) {
+    --kt-page-bg: #eef1f7;
+    --kt-aside-bg-color: #ffffff;
+    --kt-aside-menu-link-bg-color-active: #e8eef9;
+    --kt-header-box-shadow: 0 10px 30px 0 rgba(11, 26, 51, .12);
+}
+
+html[data-theme=dark] {
+    --kt-primary: #4a7fdc;
+    --kt-primary-active: #3a6cc4;
+    --kt-primary-light: #16274a;
+    --kt-primary-inverse: #ffffff;
+    --kt-primary-rgb: 74, 127, 220;
+    --bs-primary: #4a7fdc;
+    --bs-primary-rgb: 74, 127, 220;
+
+    --kt-link-color: #6f9be6;
+    --kt-link-hover-color: #9dbcf0;
+    --kt-component-active-bg: #4a7fdc;
+    --kt-component-hover-color: #6f9be6;
+    --kt-component-checked-bg: #4a7fdc;
+
+    /* Navy-tinted surfaces instead of the default purple-gray */
+    --kt-page-bg: #0a1322;
+    --kt-body-bg: #0f1a2e;
+    --kt-body-bg-rgb: 15, 26, 46;
+    --kt-card-bg: #0f1a2e;
+    --kt-modal-bg: #0f1a2e;
+    --kt-dropdown-bg: #13203a;
+    --kt-menu-dropdown-bg-color: #13203a;
+    --kt-aside-bg-color: #0f1a2e;
+    --kt-aside-menu-link-bg-color-active: #16274a;
+
+    --kt-gray-100: #121f37;
+    --kt-gray-200: #1b2a47;
+    --kt-gray-300: #233457;
+    --kt-gray-100-rgb: 18, 31, 55;
+    --kt-gray-200-rgb: 27, 42, 71;
+    --kt-gray-300-rgb: 35, 52, 87;
+    --kt-light: #1b2a47;
+    --kt-light-active: #233457;
+    --kt-light-rgb: 27, 42, 71;
+    --kt-border-color: #1b2a47;
+    --kt-border-dashed-color: #233457;
+    --kt-component-hover-bg: #1b2a47;
+
+    --kt-input-bg: #0f1a2e;
+    --kt-input-solid-bg: #121f37;
+    --kt-input-solid-bg-focus: #16274a;
+    --kt-input-border-color: #233457;
+    --kt-input-focus-border-color: #3a5a92;
+
+    --kt-table-striped-bg: rgba(18, 31, 55, .75);
+    --kt-table-active-bg: #121f37;
+}
+
+/* ---------- Things Metronic hardcodes with its default blue (#009ef7) ---------- */
+:root, [data-theme=light], html[data-theme=dark] {
+    --bs-link-color: var(--kt-link-color);
+    --bs-link-color-rgb: var(--kt-primary-rgb);
+    --bs-link-hover-color: var(--kt-link-hover-color);
+    --bs-link-hover-color-rgb: var(--kt-primary-rgb);
+}
+
+body, html {
+    font-family: var(--bs-font-sans-serif);
+}
+
+.form-check-input:checked,
+.form-check-input[type=checkbox]:indeterminate {
+    background-color: var(--kt-primary);
+    border-color: var(--kt-primary);
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 .2rem rgba(var(--kt-primary-rgb), .2);
+}
+
+.form-range::-webkit-slider-thumb { background-color: var(--kt-primary); }
+.form-range::-moz-range-thumb { background-color: var(--kt-primary); }
+
+.btn-outline-primary {
+    --bs-btn-color: var(--kt-primary);
+    --bs-btn-border-color: var(--kt-primary);
+    --bs-btn-hover-bg: var(--kt-primary);
+    --bs-btn-hover-border-color: var(--kt-primary);
+    --bs-btn-active-bg: var(--kt-primary-active);
+    --bs-btn-active-border-color: var(--kt-primary-active);
+    --bs-btn-focus-shadow-rgb: var(--kt-primary-rgb);
+}
+
+.btn-link {
+    --bs-btn-color: var(--kt-link-color);
+    --bs-btn-hover-color: var(--kt-link-hover-color);
+    --bs-btn-active-color: var(--kt-link-hover-color);
+}
+
+.dropdown-menu { --bs-dropdown-link-active-bg: var(--kt-primary); }
+.nav-pills { --bs-nav-pills-link-active-bg: var(--kt-primary); }
+.accordion { --bs-accordion-active-color: var(--kt-primary); }
+.breadcrumb { --bs-breadcrumb-item-active-color: var(--kt-primary); }
+.progress { --bs-progress-bar-bg: var(--kt-primary); }
+
+.pagination {
+    --bs-pagination-hover-color: var(--kt-primary);
+    --bs-pagination-focus-color: var(--kt-primary);
+    --bs-pagination-active-bg: var(--kt-primary);
+}
+
+.list-group {
+    --bs-list-group-active-bg: var(--kt-primary);
+    --bs-list-group-active-border-color: var(--kt-primary);
+}
+
+.link-primary { color: var(--kt-primary) !important; }
+.text-bg-primary { background-color: var(--kt-primary) !important; }
+.pulse.pulse-primary .pulse-ring { border-color: var(--kt-primary); }
+
+/* ---------- Header ---------- */
+.header {
+    background:
+        radial-gradient(circle at 85% -40%, rgba(201, 162, 74, .22), transparent 45%),
+        linear-gradient(135deg, var(--sys-navy-700), var(--sys-navy-900)) !important;
+    border-bottom: 3px solid var(--sys-gold);
+}
+
+[data-theme=dark] .header {
+    background:
+        radial-gradient(circle at 85% -40%, rgba(201, 162, 74, .14), transparent 45%),
+        linear-gradient(135deg, #0f1f3d, #070f1d) !important;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.header-brand img {
+    width: 42px;
+    height: 42px;
+    padding: 2px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--sys-gold);
+    box-shadow: 0 0 12px rgba(201, 162, 74, .45);
+}
+
+.header-brand h4 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* ---------- Aside menu: gold accent on the active item ---------- */
+.aside .aside-menu .menu .menu-item .menu-link.active {
+    position: relative;
+    background-color: var(--kt-aside-menu-link-bg-color-active);
+}
+
+.aside .aside-menu .menu .menu-item .menu-link.active::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    right: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--sys-gold);
+}
+
+.aside .aside-menu .menu .menu-item .menu-link.active .menu-title,
+.aside .aside-menu .menu .menu-item .menu-link.active .menu-icon,
+.aside .aside-menu .menu .menu-item .menu-link.active .menu-icon .svg-icon,
+.aside .aside-menu .menu .menu-item .menu-link.active .menu-icon i {
+    color: var(--kt-primary);
+}
+
+/* ---------- Cards ---------- */
+.card {
+    border-radius: .85rem;
+}
+
+[data-theme=dark] .card {
+    border: 1px solid var(--kt-border-color);
+}
+
+/* ---------- Buttons ---------- */
+.btn.btn-primary {
+    background-image: linear-gradient(135deg, var(--kt-primary), var(--kt-primary-active));
+    border: 0;
+}
+
+/* ---------- Focus ring (replaces the bright blue one in site.css) ---------- */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus,
+.form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 .2rem rgba(var(--kt-primary-rgb), .2);
+}
+
+/* ---------- Scrollbar ---------- */
+[data-theme=dark] ::-webkit-scrollbar-thumb { background-color: #233457; }
+
+/* =====================================================================
+   Tables (all DataTables + plain .table in cards)
+   ===================================================================== */
+:root, [data-theme=light] {
+    --tbl-head-bg: #eef2f9;
+    --tbl-head-color: #1a3566;
+    --tbl-row-hover: #f5f8fd;
+    --tbl-row-alt: #fafbfd;
+    --tbl-border: #e3e8f1;
+}
+
+html[data-theme=dark] {
+    --tbl-head-bg: #14223d;
+    --tbl-head-color: #c9d6ee;
+    --tbl-row-hover: #16274a;
+    --tbl-row-alt: #0d1830;
+    --tbl-border: #1f2f4f;
+}
+
+.card .table {
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* comfortable, readable row height instead of Metronic's gy-7 (1.75rem) */
+.card .table.gy-7 > :not(caption) > * > *,
+.card .table.gy-2 > :not(caption) > * > *,
+.card .table > :not(caption) > * > * {
+    padding: .85rem 1rem;
+    vertical-align: middle;
+}
+
+.card .table > thead > tr > th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--tbl-head-bg) !important;
+    color: var(--tbl-head-color) !important;
+    font-size: .95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--sys-gold) !important;
+}
+
+.card .table > thead > tr > th:first-child { border-top-right-radius: .6rem; }
+.card .table > thead > tr > th:last-child { border-top-left-radius: .6rem; }
+
+.card .table > tbody > tr > td {
+    color: var(--kt-gray-800);
+    font-size: .95rem;
+    border-bottom: 1px solid var(--tbl-border) !important;
+    border-top: 0 !important;
+}
+
+.card .table > tbody > tr:nth-child(even) > td { background: var(--tbl-row-alt); }
+
+.card .table > tbody > tr { transition: background-color .15s; }
+.card .table > tbody > tr:hover > td { background: var(--tbl-row-hover); }
+
+/* lists inside cells (entities etc.) */
+.card .table td ul { margin: 0; padding-inline-start: 1.1rem; }
+.card .table td ul li { line-height: 1.7; }
+
+/* sortable headers */
+table.dataTable > thead .sorting,
+table.dataTable > thead .sorting_asc,
+table.dataTable > thead .sorting_desc { cursor: pointer; }
+
+table.dataTable > thead .sorting_asc,
+table.dataTable > thead .sorting_desc { color: var(--kt-primary) !important; }
+
+/* empty / zero-records row */
+table.dataTable td.dataTables_empty {
+    padding: 2.5rem 1rem !important;
+    text-align: center;
+    color: var(--kt-gray-600) !important;
+    font-weight: 600;
+    background: transparent !important;
+}
+
+/* processing overlay (server-side tables) */
+div.dataTables_wrapper div.dataTables_processing {
+    top: 50%;
+    padding: .9rem 1.4rem !important;
+    border-radius: .8rem;
+    background: var(--kt-card-bg) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+    border: 1px solid var(--tbl-border);
+}
+
+/* footer bar: length + info | pagination */
+.dt-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+}
+
+.dt-footer-start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.dt-footer .dataTables_length label,
+.dt-footer .dataTables_info {
+    margin: 0;
+    padding: 0 !important;
+    color: var(--kt-gray-600);
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+.dt-footer .dataTables_length select {
+    width: auto !important;
+    display: inline-block;
+    min-width: 4.5rem;
+    margin: 0 .4rem;
+    /* RTL: the arrow sits on the left, so the room for it goes on the left */
+    padding: .35rem .75rem .35rem 2rem !important;
+    text-align: right;
+    border-radius: .55rem;
+    background-color: var(--kt-input-solid-bg);
+    border: 1px solid var(--tbl-border);
+    color: var(--kt-gray-800);
+    background-position: left .6rem center;
+}
+
+.dt-footer .pagination { margin: 0; gap: .3rem; }
+
+.dt-footer .page-item .page-link {
+    min-width: 2.25rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .55rem !important;
+    border: 1px solid var(--tbl-border);
+    background: transparent;
+    color: var(--kt-gray-700);
+    font-weight: 600;
+}
+
+.dt-footer .page-item .page-link:hover { color: var(--kt-primary); border-color: var(--kt-primary); }
+
+.dt-footer .page-item.active .page-link {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--kt-primary), var(--kt-primary-active));
+    box-shadow: 0 4px 10px rgba(var(--kt-primary-rgb), .3);
+}
+
+.dt-footer .page-item.disabled .page-link { opacity: .45; }
+
+/* search box in the card header */
+.card-header [data-kt-filter="search"] {
+    border: 1px solid var(--tbl-border);
+}
+
+.card-header [data-kt-filter="search"]:focus {
+    border-color: var(--kt-primary);
+    background: var(--kt-card-bg);
+}
+
+@media print {
+    .dt-footer, .card-header [data-kt-filter="search"] { display: none !important; }
+}
+
+/* =====================================================================
+   Select2 dropdowns (searchable, RTL, light/dark)
+   ===================================================================== */
+.select2-container--bootstrap5 .select2-selection {
+    min-height: calc(1.5em + 1.55rem + 2px);
+    border-radius: .6rem;
+    border: 1px solid var(--kt-input-border-color);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.select2-container--bootstrap5 .select2-selection.form-select-solid {
+    border-color: var(--tbl-border);
+}
+
+.select2-container--bootstrap5.select2-container--focus .select2-selection,
+.select2-container--bootstrap5.select2-container--open .select2-selection {
+    border-color: var(--kt-primary) !important;
+    box-shadow: 0 0 0 .2rem rgba(var(--kt-primary-rgb), .15);
+}
+
+/* validation state – same look as the text inputs (red border + ⓘ icon) */
+.select2-container--bootstrap5 .select2-selection.s2-invalid,
+select.input-validation-error + .select2-container .select2-selection {
+    position: relative;
+    border-color: var(--kt-danger) !important;
+    padding-left: 4.25rem !important; /* arrow + icon on the left (RTL) */
+}
+
+.select2-container--bootstrap5 .select2-selection.s2-invalid::after,
+select.input-validation-error + .select2-container .select2-selection::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 2.6rem; /* just after the dropdown arrow */
+    width: calc(.75em + .775rem);
+    height: calc(.75em + .775rem);
+    transform: translateY(-50%);
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23f1416c'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23f1416c' stroke='none'/%3e%3c/svg%3e") no-repeat center / contain;
+    pointer-events: none;
+}
+
+.select2-container--bootstrap5.select2-container--focus .select2-selection.s2-invalid,
+.select2-container--bootstrap5.select2-container--open .select2-selection.s2-invalid {
+    border-color: var(--kt-danger) !important;
+    box-shadow: 0 0 0 .2rem rgba(241, 65, 108, .2);
+}
+
+.select2-container--bootstrap5 .select2-selection.s2-valid {
+    border-color: var(--kt-success) !important;
+}
+
+/* the open dropdown panel */
+.select2-container--bootstrap5 .select2-dropdown {
+    border: 1px solid var(--tbl-border) !important;
+    border-radius: .7rem !important;
+    background: var(--kt-dropdown-bg) !important;
+    box-shadow: 0 14px 34px rgba(11, 26, 51, .18) !important;
+    overflow: hidden;
+    z-index: 1061; /* above Bootstrap modals */
+}
+
+.select2-container--bootstrap5 .select2-dropdown .select2-search {
+    padding: .6rem;
+    border-bottom: 1px solid var(--tbl-border);
+}
+
+.select2-container--bootstrap5 .select2-dropdown .select2-search .select2-search__field {
+    padding: .55rem .9rem;
+    border-radius: .55rem;
+    border: 1px solid var(--tbl-border) !important;
+    background: var(--kt-input-solid-bg) !important;
+    color: var(--kt-gray-800) !important;
+    outline: none;
+}
+
+.select2-container--bootstrap5 .select2-dropdown .select2-search .select2-search__field:focus {
+    border-color: var(--kt-primary) !important;
+}
+
+.select2-container--bootstrap5 .select2-dropdown .select2-results__options {
+    max-height: 280px;
+    padding: .35rem;
+}
+
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option {
+    margin: .1rem 0;
+    padding: .55rem .85rem;
+    border-radius: .5rem;
+    color: var(--kt-gray-800);
+    text-align: right;
+}
+
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option--highlighted {
+    background: var(--kt-primary-light) !important;
+    color: var(--kt-primary) !important;
+}
+
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option--selected {
+    background: var(--kt-primary) !important;
+    color: #fff !important;
+    padding-left: 2.25rem; /* room for the check mark */
+}
+
+/* Metronic puts the ✓ at right:1.25rem (LTR) – in RTL it covers the first letter.
+   Move it to the end of the line (left) and make it visible on the blue background. */
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected::after {
+    right: auto !important;
+    left: .9rem !important;
+    background-color: #fff !important;
+}
+
+.select2-container--bootstrap5 .select2-dropdown .select2-results__message {
+    color: var(--kt-gray-600);
+    text-align: center;
+}
+
+/* multi-select chips */
+.select2-container--bootstrap5 .select2-selection--multiple .select2-selection__choice {
+    border-radius: .45rem !important;
+    background: var(--kt-primary-light) !important;
+    color: var(--kt-primary) !important;
+    font-weight: 600;
+}
+
+.select2-container--bootstrap5 .select2-selection--multiple .select2-selection__choice .select2-selection__choice__remove {
+    filter: none;
+    opacity: .7;
+}
+
+[data-theme=dark] .select2-container--bootstrap5 .select2-selection__rendered,
+[data-theme=dark] .select2-container--bootstrap5 .select2-selection--single .select2-selection__rendered {
+    color: var(--kt-gray-800);
+}
+
+/* =====================================================================
+   Inputs: dark focus colours + browser autofill
+   ===================================================================== */
+html[data-theme=dark] {
+    --kt-input-focus-bg: #13203a;
+    --kt-input-color: #e6eaf2;
+    --kt-input-focus-color: #ffffff;
+}
+
+/* Chrome/Edge paint autofilled fields pale blue (#e8f0fe) and ignore the theme.
+   A large inset shadow is the only reliable way to repaint them. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--kt-input-bg, #fff) inset !important;
+    -webkit-text-fill-color: var(--kt-gray-800) !important;
+    caret-color: var(--kt-gray-800);
+    transition: background-color 9999s ease-out 0s;
+}
+
+.form-control-solid:-webkit-autofill,
+.form-control-solid:-webkit-autofill:hover,
+.form-control-solid:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--kt-input-solid-bg, #f5f8fa) inset !important;
+}
+
+/* keep the focus ring visible on autofilled fields */
+input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--kt-input-focus-bg, #fff) inset,
+                        0 0 0 .2rem rgba(var(--kt-primary-rgb), .2) !important;
+}
+
+/* =====================================================================
+   Forms – one consistent look for every form (pages + modals)
+   ===================================================================== */
+html[data-theme=dark] { color-scheme: dark; } /* native date pickers / scrollbars follow the theme */
+
+/* page form card */
+.form-card > .card-header {
+    min-height: 64px;
+    border-bottom: 1px solid var(--tbl-border);
+}
+
+.form-card > .card-header .card-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--kt-gray-900);
+}
+
+.form-card > .card-body { padding: 1.75rem 2rem 1rem; }
+
+/* section headings inside a form */
+.form-section-title {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 1.75rem 0 1.25rem;
+    padding-bottom: .65rem;
+    border-bottom: 1px dashed var(--tbl-border);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--kt-primary);
+}
+
+.form-section-title::before {
+    content: "";
+    width: 4px;
+    height: 1.1rem;
+    border-radius: 4px;
+    background: var(--sys-gold);
+}
+
+.form-section-title:first-of-type { margin-top: 0; }
+
+/* label | field rows */
+.form-row { margin-bottom: 1.35rem; }
+
+.form-row > .col-form-label,
+.form-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--kt-gray-800);
+    line-height: 1.5;
+}
+
+.form-row > .col-form-label { padding-top: .7rem; }
+.form-label { margin-bottom: .5rem; }
+
+.col-form-label.required::after,
+.form-label.required::after {
+    content: " *";
+    color: var(--kt-danger);
+    font-weight: 700;
+    padding-inline-start: .15rem;
+}
+
+/* consistent field size */
+.form-card .form-control,
+.form-card .form-select,
+.modal .form-control,
+.modal .form-select {
+    min-height: 46px;
+    border-radius: .6rem;
+    font-size: 1rem;
+}
+
+.form-control.form-control-solid,
+.form-select.form-select-solid {
+    border: 1px solid var(--tbl-border);
+}
+
+.form-control.form-control-solid:focus,
+.form-select.form-select-solid:focus {
+    border-color: var(--kt-primary);
+}
+
+textarea.form-control { min-height: 110px; resize: vertical; }
+
+input[type=date].form-control { text-align: right; }
+
+/* validation text under a field */
+.form-row .text-danger,
+.modal-field .text-danger {
+    margin-top: .35rem;
+    font-size: .875rem;
+}
+
+/* small square buttons beside a field (+, ×) */
+.field-btn {
+    flex: none;
+    width: 46px !important;
+    height: 46px !important;
+    border-radius: .6rem !important;
+}
+
+/* switches */
+.form-switch .form-check-input { cursor: pointer; }
+.form-switch .form-check-input:checked {
+    background-color: var(--kt-primary);
+    border-color: var(--kt-primary);
+}
+
+/* files */
+.file-list { display: flex; flex-direction: column; gap: .5rem; margin-bottom: .75rem; }
+
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .6rem .85rem;
+    border-radius: .6rem;
+    border: 1px solid var(--tbl-border);
+    background: var(--kt-input-solid-bg);
+}
+
+.file-item .file-ico { font-size: 1.3rem; color: var(--kt-primary); }
+
+.file-item .file-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--kt-gray-800);
+    font-weight: 600;
+}
+
+.file-input-block {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    margin-bottom: .6rem;
+}
+
+.file-input-block .form-control { flex: 1; }
+
+/* action buttons (page footer + modal footer) */
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .75rem;
+}
+
+.form-card > .card-footer.form-actions {
+    padding: 1.25rem 2rem;
+    border-top: 1px solid var(--tbl-border);
+}
+
+.form-actions .btn { min-width: 110px; }
+
+/* modal forms */
+.modal .modal-content { border-radius: 1rem; }
+.modal .modal-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--tbl-border); }
+.modal .modal-body { padding: 1.5rem; }
+.modal .modal-footer { border-top: 1px solid var(--tbl-border); margin-top: .5rem; padding-top: 1.25rem; }
+
+.modal-field { margin-bottom: 1.25rem; }
+
+.switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding: .85rem 1rem;
+    border-radius: .6rem;
+    border: 1px solid var(--tbl-border);
+    background: var(--kt-input-solid-bg);
+    cursor: pointer;
+}
+
+.switch-row .switch-text { font-weight: 600; color: var(--kt-gray-800); }
+.switch-row .form-check { margin: 0; padding: 0; min-height: 0; }
+
+@media (max-width: 991px) {
+    .form-row > .col-form-label { padding-top: 0; margin-bottom: .4rem; }
+    .form-card > .card-body { padding: 1.25rem; }
+}
+
+/* row that was just added / edited (no page reload any more) */
+@keyframes row-flash-kf {
+    0%, 40% { background-color: rgba(201, 162, 74, .28); }
+    100% { background-color: transparent; }
+}
+.card .table > tbody > tr.row-flash > td { animation: row-flash-kf 1.6s ease-out; }

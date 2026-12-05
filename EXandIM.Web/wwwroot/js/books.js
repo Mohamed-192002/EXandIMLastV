@@ -59,7 +59,7 @@
         "className": "text-center",
         "render": function (data, type, row) {
             const badgeClass = row.passed ? "badge-light-success" : "badge-light-danger";
-            return `<span class="badge ${badgeClass}">${row.passed ? "منجزة" : "في االانتظار"}</span>`;
+            return `<span class="badge ${badgeClass}">${row.passed ? "منجزة" : "في الانتظار"}</span>`;
         }
     });
 
@@ -306,12 +306,4 @@ $(document).on("click", ".js-find-book", function () {
         }
     });
 });
-function showErrorMessage(message = 'حدث خطأ') {
-    Swal.fire({
-        icon: 'error',
-        title: message,
-        customClass: {
-            confirmButton: "btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary"
-        }
-    });
-}
+// showErrorMessage comes from site.js (handles text and xhr errors)

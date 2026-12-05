@@ -4,7 +4,7 @@
     ViewData["Title"] = "سلسله";
 }
 
-<div class="card shadow-sm">
+<div class="card shadow-sm form-card">
     <div class="card-header">
         <h3 class="card-title">@(Model?.Id > 0 ? "تعديل" : "اضافه") سلسله</h3>
     </div>
@@ -102,7 +102,7 @@
 
         </form>
     </div>
-    <div class="card-footer">
+    <div class="card-footer form-actions">
         <button type="submit" class="btn btn-primary" form="Form">
             <span class="indicator-label">
                 حفظ
@@ -111,7 +111,7 @@
                 برجاء الانتظار... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
             </span>
         </button>
-        <a class="btn btn-light text-primary ms-3" asp-action="Index">الغاء</a>
+        <a class="btn btn-light" asp-action="Index">الغاء</a>
     </div>
 </div>
 

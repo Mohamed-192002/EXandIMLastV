@@ -100,37 +100,55 @@ namespace EXandIM.Web.Controllers
 
             if (entity.IsInside)
             {
-                var Sidentity = _context.SideEntities.FirstOrDefault(x => x.Name == entity.Name);
-                if (Sidentity != null)
+                // Create() made a SideEntity and a Circle named after this sub-entity,
+                // so look them up by the sub-entity's OLD name (names are unique).
+                var oldName = existingSubEntity.Name;
+                var newName = viewModel.Name;
+                var renamed = oldName != newName;
+
+                // ----- SideEntity -----
+                var oldSide = _context.SideEntities.FirstOrDefault(x => x.Name == oldName);
+                var newSide = renamed ? _context.SideEntities.FirstOrDefault(x => x.Name == newName) : oldSide;
+
+                if (oldSide == null && newSide == null)
                 {
-                    Sidentity.Name = viewModel.Name;
-                    _context.SideEntities.Update(Sidentity);
+                    _context.SideEntities.Add(new SideEntity { Name = newName });
                 }
-                else
+                else if (renamed && oldSide != null && newSide == null)
                 {
-                    var side = new SideEntity
-                    {
-                        Name = viewModel.Name,
-                    };
-                    _context.SideEntities.Add(side);
-                    _context.SaveChanges();
+                    oldSide.Name = newName;
                 }
-                var circle = _context.Circles.AsNoTracking().FirstOrDefault(c => c.Name == existingSubEntity.Name);
-                if (circle != null)
+                else if (renamed && oldSide != null && newSide != null)
                 {
-                    circle.EntityId = viewModel.EntityId;
-                    circle.Name = viewModel.Name;
-                    _context.Circles.Update(circle);
+                    // The new name already exists: keep that one, and drop the old
+                    // record only if nothing points at it (a leftover duplicate).
+                    var oldSideInUse = _context.Books.Any(b => b.SideEntityId == oldSide.Id)
+                                    || _context.Teams.Any(t => t.SideEntityId == oldSide.Id);
+                    if (!oldSideInUse)
+                        _context.SideEntities.Remove(oldSide);
                 }
-                else
+
+                // ----- Circle -----
+                var oldCircle = _context.Circles.FirstOrDefault(c => c.Name == oldName);
+                var newCircle = renamed ? _context.Circles.FirstOrDefault(c => c.Name == newName) : oldCircle;
+
+                if (oldCircle == null && newCircle == null)
                 {
-                    var Newcircle = new Circle()
-                    {
-                        EntityId = viewModel.EntityId,
-                        Name = viewModel.Name,
-                    };
-                    _context.Circles.Add(Newcircle);
-                    _context.SaveChanges();
+                    _context.Circles.Add(new Circle { EntityId = viewModel.EntityId, Name = newName });
+                }
+                else if (oldCircle != null && (newCircle == null || newCircle.Id == oldCircle.Id))
+                {
+                    oldCircle.EntityId = viewModel.EntityId;
+                    oldCircle.Name = newName;
+                }
+                else if (oldCircle != null && newCircle != null)
+                {
+                    // Two different circles; merging them would move users and teams – refuse instead.
+                    return BadRequest("يوجد دائره اخرى بنفس الاسم الجديد، لا يمكن الدمج تلقائيا");
+                }
+                else if (newCircle != null)
+                {
+                    newCircle.EntityId = viewModel.EntityId;
                 }
             }
             //else
@@ -149,7 +167,15 @@ namespace EXandIM.Web.Controllers
             subEntity.EntityId = viewModel.EntityId;
 
             _context.SubEntities.Update(subEntity);
-            _context.SaveChanges();
+            try
+            {
+                _context.SaveChanges();
+            }
+            catch (DbUpdateException)
+            {
+                // unique name index (sub-entity, side entity or circle)
+                return BadRequest("هذا الاسم مستخدم بالفعل، اختر اسما اخر");
+            }
 
             var updatedSubEntity = _context.SubEntities
                 .Include(x => x.Entity)

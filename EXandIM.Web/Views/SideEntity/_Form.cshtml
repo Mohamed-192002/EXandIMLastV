@@ -1,5 +1,4 @@
-﻿@model SideEntityFormViewModel
-
+@model SideEntityFormViewModel
 
 <form asp-action="@(Model?.Id > 0 ? "Edit" : "Create")"
       data-ajax-method="post"
@@ -12,12 +11,12 @@
     {
         <input type="hidden" asp-for="Id" />
     }
-    <div class="mb-5">
-        <div class="form-floating mb-2">
-            <input type="text" class="form-control" placeholder="Name" asp-for="Name" />
-            <label style="margin-right:30px" asp-for="Name"></label>
-        </div>
+
+    <div class="modal-field">
+        <label class="form-label required" asp-for="Name"></label>
+        <input type="text" class="form-control form-control-solid" placeholder="@Html.DisplayNameFor(m => m.Name)" asp-for="Name" />
         <span asp-validation-for="Name" class="text-danger d-block"></span>
     </div>
+
     <partial name="_ModalFooter" />
 </form>

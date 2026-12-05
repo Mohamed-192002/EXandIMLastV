@@ -1,17 +1,31 @@
-﻿@model MyFolderViewModel
+@model MyFolderViewModel
 
-<form asp-action="CreateFolder">
-    <div class="form-group">
-        <label asp-for="FolderPath" class="control-label">ادخل المسار</label>
-        <input asp-for="FolderPath" class="form-control" />
-        <span asp-validation-for="FolderPath" class="text-danger"></span>
+@{
+    ViewData["Title"] = "اضافه مجلد الى ملفاتى";
+}
+
+<div class="card shadow-sm form-card">
+    <div class="card-header">
+        <h3 class="card-title">اضافه مجلد الى ملفاتى</h3>
     </div>
-    <div class="form-group mt-4">
-        <input type="submit" value="اضافه الى ملفاتى" class="btn btn-primary font-weight-bold" />
+    <div class="card-body">
+        <form asp-action="CreateFolder" id="Form">
+            <div class="row form-row">
+                <label asp-for="FolderPath" class="col-lg-3 col-form-label required">ادخل المسار</label>
+                <div class="col-lg-9">
+                    <input asp-for="FolderPath" class="form-control form-control-solid" dir="ltr" placeholder="\\server\share\folder" />
+                    <span asp-validation-for="FolderPath" class="text-danger d-block"></span>
+                </div>
+            </div>
+        </form>
     </div>
-</form>
+    <div class="card-footer form-actions">
+        <button type="submit" class="btn btn-primary" form="Form">اضافه الى ملفاتى</button>
+        <a class="btn btn-light" asp-action="Index">الغاء</a>
+    </div>
+</div>
+
 @section Scripts
 {
-    <script src="~/assets/plugins/tinymce/tinymce.bundle.js"></script>
     <partial name="_ValidationScriptsPartial" />
 }

@@ -132,47 +132,50 @@ namespace EXandIM.Web.Controllers
             if (entity.IsInside)
             {
                 var team = _context.Teams.AsNoTracking().FirstOrDefault(c => c.Name == existingSecondSubEntities.Name);
-                var side = _context.SideEntities.FirstOrDefault(x => x.Name == entity.Name);
+                // Create() links the team to the SideEntity/Circle named after the first-level entity
+                var side = _context.SideEntities.FirstOrDefault(x => x.Name == subEntity.Name);
                 var circle = _context.Circles.FirstOrDefault(x => x.Name == subEntity.Name);
+                if (circle == null || (team == null && side == null))
+                    return BadRequest("لا توجد دائره او جهه داخليه مرتبطه بالمستوى الاول المختار");
+
                 if (team != null)
                 {
-
-                    //team.SideEntityId = side.Id;
                     team.CircleId = circle.Id;
                     team.Name = viewModel.Name;
                     team.AcceptArchive = viewModel.AcceptArchive;
-
                     _context.Teams.Update(team);
                 }
                 else
                 {
-                    var NewTeam = new Team()
+                    _context.Teams.Add(new Team
                     {
-                        SideEntityId = side.Id,
+                        SideEntityId = side!.Id,
                         CircleId = circle.Id,
-                        Name = viewModel.Name
-                    };
-                    _context.Teams.Add(NewTeam);
-                    _context.SaveChanges();
-                };
-
-            }
-            else
-            {
-                if (existingSecondSubEntities.IsInside)
-                {
-                    var team = _context.Teams.AsNoTracking().FirstOrDefault(c => c.Name == existingSecondSubEntities.Name);
-                    _context.Teams.Remove(team);
+                        Name = viewModel.Name,
+                        AcceptArchive = viewModel.AcceptArchive
+                    });
                 }
-
+            }
+            else if (existingSecondSubEntities.IsInside)
+            {
+                var team = _context.Teams.AsNoTracking().FirstOrDefault(c => c.Name == existingSecondSubEntities.Name);
+                if (team != null)
+                    _context.Teams.Remove(team);
             }
             SecondSubEntity.IsInside = entity.IsInside;
             SecondSubEntity.Name = viewModel.Name;
             SecondSubEntity.EntityId = viewModel.EntityId;
             SecondSubEntity.SubEntityId = viewModel.SubEntityId;
             _context.SecondSubEntities.Update(SecondSubEntity);
-            _context.SaveChanges();
-            var x = _context.SecondSubEntities.Include(x => x.Entity).Include(e => e.SubEntity).SingleOrDefault(s => s.Id == SecondSubEntity.Id);
+            try
+            {
+                _context.SaveChanges();
+            }
+            catch (DbUpdateException)
+            {
+                return BadRequest("هذا الاسم مستخدم بالفعل، اختر اسما اخر");
+            }
+            var x =_context.SecondSubEntities.Include(x => x.Entity).Include(e => e.SubEntity).SingleOrDefault(s => s.Id == SecondSubEntity.Id);
             return PartialView("_SecondSubEntityRow", _mapper.Map<SecondSubEntityViewModel>(x));
         }
 

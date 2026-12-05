@@ -2,12 +2,11 @@
 
 @{
     ViewData["Title"] = "المطالعات";
-    int i = 1;
 }
 
-<div class="card shadow-sm">
+<div class="card shadow-sm form-card">
     <div class="card-header">
-        <h3 class="card-title"> مطالعات</h3>
+        <h3 class="card-title">@(Model.Id > 0 ? "تعديل" : "اضافه") مطالعه</h3>
     </div>
     <div class="card-body">
         <form method="post" asp-controller="Readings" enctype="multipart/form-data" id="Form">
@@ -15,232 +14,153 @@
             {
                 <input type="hidden" asp-for="Id" />
             }
-            <div class="row mb-6">
-                <!--begin::Label-->
-                <label class="col-lg-4 col-form-label required fw-semibold fs-6" asp-for="Title"></label>
-                <!--end::Label-->
-                <div class="col-lg-8">
-                    <!--begin::Row-->
-                    <div class="row">
-                        <!--begin::Col-->
-                        <div class="col-lg-8 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                            <input type="text" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder=" موضوع المطالعه او الاجتماع " asp-for="Title">
-                            <span asp-validation-for="Title" class="fv-plugins-message-container invalid-feedback"></span>
-                        </div>
-                        <!--end::Col-->
-                    </div>
-                    <!--end::Row-->
+
+            <!-- ===== بيانات المطالعة ===== -->
+            <div class="form-section-title">بيانات المطالعه</div>
+
+            <div class="row form-row">
+                <label class="col-lg-3 col-form-label required" asp-for="Title"></label>
+                <div class="col-lg-9">
+                    <input type="text" class="form-control form-control-solid" placeholder="موضوع المطالعه او الاجتماع" asp-for="Title">
+                    <span asp-validation-for="Title" class="text-danger d-block"></span>
                 </div>
-                <!--end::Col-->
             </div>
 
-            <div class="row">
-                <!--begin::Label-->
-                <label class="mb-5 col-lg-4 col-form-label required fw-semibold fs-6">اسم الجهة / المستوى الاول للجهه </label>
-                <!--end::Label-->
-                <!--begin::Col-->
-                <div class="col-lg-8">
-                    <!--begin::Row-->
-                    <div class="row">
-                        <!--begin::Col-->
-                        <div class="col-lg-6 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                            <select aria-label="Select a Country" data-control="select2" data-placeholder="اسم الجهة..." class="form-select form-select-solid form-select-lg fw-semibold"
+            <div class="row form-row">
+                <label class="col-lg-3 col-form-label required" asp-for="BookDate"></label>
+                <div class="col-lg-9">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <input type="date" class="form-control form-control-solid" asp-for="BookDate">
+                            <span asp-validation-for="BookDate" class="text-danger d-block"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== الجهات ===== -->
+            <div class="form-section-title">الجهات</div>
+
+            <div class="row form-row">
+                <label class="col-lg-3 col-form-label required">اسم الجهة / المستوى الاول</label>
+                <div class="col-lg-9">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <select data-control="select2" data-placeholder="اسم الجهة..." class="form-select form-select-solid"
                                     asp-for="SelectedEntities" asp-items="Model.Entities">
                                 <option value="">اسم الجهة...</option>
                             </select>
                             <span asp-validation-for="SelectedEntities" class="text-danger d-block"></span>
                         </div>
-                        <!--end::Col-->
-                        <!--begin::Col-->
-                        <div class="col-lg-6 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                            <select aria-label="Select a Country" data-control="select2" data-placeholder="اختار المستوى الاول للجهه..." class="form-select form-select-solid form-select-lg fw-semibold"
+                        <div class="col-md-6">
+                            <select data-control="select2" data-placeholder="اختار المستوى الاول للجهه..." class="form-select form-select-solid"
                                     asp-for="SelectedSubEntity" asp-items="Model.SubEntities">
                                 <option value="">اختار المستوى الاول للجهه...</option>
                             </select>
-
                             <span asp-validation-for="SelectedSubEntity" class="text-danger d-block"></span>
                         </div>
-                        <!--end::Col-->
                     </div>
-                    <!--end::Row-->
                 </div>
-                <!--end::Col-->
-            </div>
-            <div class="row">
-                <!--begin::Label-->
-                <label class="mb-5 col-lg-4 col-form-label required fw-semibold fs-6">المستوى الثانى للجهه</label>
-                <!--end::Label-->
-                <!--begin::Col-->
-                <div class="col-lg-8">
-                    <!--begin::Row-->
-                    <div class="row">
-                        <!--begin::Col-->
-                        <div class="fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                            <select aria-label="Select a Country" data-control="select2" data-placeholder="المستوى الثانى للجهه..." class="form-select form-select-solid form-select-lg fw-semibold"
-                                    asp-for="SelectedSecondSubEntity" asp-items="Model.SecondSubEntities">
-                                <option value="">االمستوى الثانى للجهه...</option>
-                            </select>
-                            <span asp-validation-for="SelectedSecondSubEntity" class="text-danger d-block"></span>
-                        </div>
-                        <!--end::Col-->
-                    </div>
-                    <!--end::Row-->
-                </div>
-                <!--end::Col-->
             </div>
 
-            <div class="row mb-6">
-                <!--begin::Label-->
-                <label class="col-lg-4 col-form-label required fw-semibold fs-6" asp-for="BookDate"></label>
-                <!--end::Label-->
-                <!--begin::Col-->
-                <div class="col-lg-8">
-                    <!--begin::Row-->
-                    <div class="row">
-                        <!--begin::Col-->
-                        <div class="col-lg-12 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                            <input type="date" class="form-control form-control-lg form-control-solid mb-3 mb-lg-0" placeholder="تاريخ المطالعه" asp-for="BookDate">
-                            <span asp-validation-for="BookDate" class="fv-plugins-message-container invalid-feedback"></span>
-                        </div>
-                        <!--end::Col-->
-                    </div>
-                    <!--end::Row-->
+            <div class="row form-row">
+                <label class="col-lg-3 col-form-label required">المستوى الثانى للجهه</label>
+                <div class="col-lg-9">
+                    <select data-control="select2" data-placeholder="المستوى الثانى للجهه..." class="form-select form-select-solid"
+                            asp-for="SelectedSecondSubEntity" asp-items="Model.SecondSubEntities">
+                        <option value="">المستوى الثانى للجهه...</option>
+                    </select>
+                    <span asp-validation-for="SelectedSecondSubEntity" class="text-danger d-block"></span>
                 </div>
-                <!--end::Col-->
             </div>
-            <div class="row">
-                <!--begin::Label-->
-                <label class="mb-5 col-lg-4 col-form-label fw-semibold fs-6">الرقم المرجعى</label>
-                <!--end::Label-->
-                <!--begin::Col-->
-                <div class="col-lg-8">
-                    <!--begin::Row-->
-                    <div class="row">
-                        <!--begin::Col-->
-                        <div class="col-8 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                            <select id="ReferenceNumberSelect"
-                                    aria-label="Select a ReferenceNumber" data-control="select2" data-placeholder="الرقم المرجعى..."
-                                    class="form-select form-select-solid form-select-lg fw-semibold"
+
+            <!-- ===== معلومات اضافية ===== -->
+            <div class="form-section-title">معلومات اضافية</div>
+
+            <div class="row form-row">
+                <label class="col-lg-3 col-form-label">الرقم المرجعى</label>
+                <div class="col-lg-9">
+                    <div class="d-flex gap-2 align-items-start">
+                        <div class="flex-grow-1">
+                            <select id="ReferenceNumberSelect" data-control="select2" data-placeholder="الرقم المرجعى..."
+                                    class="form-select form-select-solid"
                                     asp-for="ReferenceNumberId" asp-items="Model.ReferenceNumbers">
                                 <option value="">الرقم المرجعى...</option>
                             </select>
                             <span asp-validation-for="ReferenceNumberId" class="text-danger d-block"></span>
                         </div>
-                        <!--end::Col-->
-                        <!-- زرار + -->
-                        <div class="col-2 d-flex align-items-center">
-                            <a href="javascript:;" class="btn btn-sm btn-success btn-icon js-render-modal"
-                               data-title="اضافه رقم مرجعى" data-url="/ReferenceNumber/Create">
-                                <i class="bi bi-plus-lg"></i>
-                            </a>
-                        </div>
+                        <a href="javascript:;" class="btn btn-icon btn-light-primary field-btn js-render-modal"
+                           data-title="اضافه رقم مرجعى" data-url="/ReferenceNumber/Create" title="اضافه رقم مرجعى جديد">
+                            <i class="bi bi-plus-lg"></i>
+                        </a>
+                        <button type="button" class="btn btn-icon btn-light-danger field-btn" id="clearReferenceNumber" title="مسح الاختيار">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-                        <!-- زرار مسح -->
-                        <div class="col-2 d-flex align-items-center">
-                            <button type="button" class="btn btn-sm btn-danger btn-icon" id="clearReferenceNumber">
-                                <i class="bi bi-x-lg"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <!--end::Row-->
+            <div class="row form-row">
+                <label class="col-lg-3 col-form-label" asp-for="Notes"></label>
+                <div class="col-lg-9">
+                    <textarea class="form-control form-control-solid" rows="4" placeholder="اكتب ملاحظاتك" asp-for="Notes"></textarea>
+                    <span asp-validation-for="Notes" class="text-danger d-block"></span>
                 </div>
-                <!--end::Col-->
             </div>
-            <div class="row">
-                <!--begin::Label-->
-                <label class="mb-5 col-lg-4 col-form-label fw-semibold fs-6" asp-for="Notes"></label>
-                <!--end::Label-->
-                <!--begin::Col-->
-                <div class="col-lg-8">
-                    <!--begin::Row-->
-                    <div class="row">
-                        <!--begin::Col-->
-                        <div class="col-lg-12 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                            <textarea class="form-control form-control-solid" type="text" placeholder="اكتب ملاحظاتك" asp-for="Notes"></textarea>
-                            <span asp-validation-for="Notes" class="fv-plugins-message-container invalid-feedback"></span>
-                            <!--end::Col-->
-                        </div>
-                    </div>
-                    <!--end::Row-->
-                </div>
-                <!--end::Col-->
-            </div>
+
             @if (Model.Id > 0)
             {
-                <div class="row mb-6">
-                    <!--begin::Label-->
-                    <label class="col-lg-4 col-form-label fw-semibold fs-6" asp-for="Passed"></label>
-                    <!--begin::Label-->
-                    <!--begin::Label-->
-                    <div class="col-lg-8 d-flex align-items-center">
-                        <div class="form-check form-check-solid form-switch form-check-custom fv-row">
-                            <input class="form-check-input w-70px h-25px" type="checkbox" asp-for="Passed">
+                <div class="row form-row">
+                    <label class="col-lg-3 col-form-label" asp-for="Passed"></label>
+                    <div class="col-lg-9 d-flex align-items-center">
+                        <div class="form-check form-check-solid form-switch form-check-custom">
+                            <input class="form-check-input w-55px h-30px" type="checkbox" asp-for="Passed">
                         </div>
                     </div>
-                    <!--begin::Label-->
                 </div>
             }
-            @if (Model.Id > 0)
-            {
-                <div class="row">
-                    <!--begin::Label-->
-                    <label class="col-lg-4 col-form-label fw-semibold fs-6">صور المطالعه او الاجتماع</label>
-                    <!--end::Label-->
-                    <!--begin::Col-->
-                    <div id="head" class="col-lg-8">
-                        @if (Model.ExistingFiles != null && Model.ExistingFiles.Any())
-                        {
-                            <div class="mb-3 col-lg-12">
-                                <!-- Display each existing image with a download link and name -->
-                                @foreach (var item in Model.ExistingFiles)
-                                {
-                                    <div class="image-item" id="image-item-@i">
-                                        <h3 class="fw-bold" title="@item.FileName" data-toggle="tooltip" data-placement="top">
-                                            @((item.FileName?.Length > 60 ? item.FileName.Substring(0, 60) + "..." : item.FileName))
-                                        </h3>
-                                        <a href="@item.FileUrl" class="btn btn-primary mb-2" target="_blank">تحميل الصورة @i</a>
-                                        <button type="button" class="btn btn-sm btn-danger" onclick="deleteImage('@item.FileUrl', '@i')">حذف</button>
-                                    </div>
-                                    i++;
-                                }
-                            </div>
-                        }
-                    </div>
-                    <!--end::Col-->
+
+            <!-- ===== الصور ===== -->
+            <div class="form-section-title">صور المطالعه او الاجتماع</div>
+
+            <div class="row form-row">
+                <label class="col-lg-3 col-form-label">@(Model.Id > 0 ? "الصور" : Html.DisplayNameFor(m => m.ReadingFiles))</label>
+                <div class="col-lg-9">
+                    @if (Model.Id > 0 && Model.ExistingFiles != null && Model.ExistingFiles.Any())
+                    {
+                        <div class="file-list">
+                            @{ int i = 1; }
+                            @foreach (var item in Model.ExistingFiles)
+                            {
+                                <div class="file-item image-item" id="image-item-@i">
+                                    <i class="bi bi-file-earmark-image file-ico"></i>
+                                    <span class="file-name" title="@item.FileName">@item.FileName</span>
+                                    <a href="@item.FileUrl" class="btn btn-sm btn-light-primary" target="_blank">تحميل</a>
+                                    <button type="button" class="btn btn-sm btn-light-danger" onclick="deleteImage('@item.FileUrl', '@i')">حذف</button>
+                                </div>
+                                i++;
+                            }
+                        </div>
+                    }
+                    <div id="head"></div>
+                    <button type="button" class="btn btn-sm btn-light-primary" onclick="addFileInput()">
+                        <i class="bi bi-image"></i> اضافه صوره
+                    </button>
                 </div>
-            }
-            else
-            {
-                <!--begin::Row-->
-                <div class="row">
-                    <!--begin::Label-->
-                    <label class="col-lg-4 col-form-label fw-semibold fs-6" asp-for="ReadingFiles"></label>
-                    <!--end::Label-->
-                    <!--begin::Col-->
-                    <div id="head" class="mb-5 col-lg-8 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                    </div>
-                    <!--end::Col-->
-                </div>
-                <!--end::Row-->
-            }
-            <!-- Button to add more file inputs -->
-            <button type="button" class="btn btn-info mb-2" onclick="addFileInput()">اضافه صوره</button>
+            </div>
+
             <!-- Hidden input to track deleted image URLs -->
             <input type="hidden" name="DeletedFileUrls" id="DeletedFileUrls" value="" />
-
         </form>
-
     </div>
-    <div class="card-footer">
+    <div class="card-footer form-actions">
         <button type="submit" class="btn btn-primary" form="Form">
-            <span class="indicator-label">
-                حفظ
-            </span>
+            <span class="indicator-label">حفظ</span>
             <span class="indicator-progress">
                 رجاء الانتظار... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
             </span>
         </button>
-        <a class="btn btn-light text-primary ms-3" asp-action="Index">Cancel</a>
+        <a class="btn btn-light" asp-action="Index">الغاء</a>
     </div>
 </div>
 
@@ -250,78 +170,39 @@
     <script src="~/js/book-form.js" asp-append-version="true"></script>
 
     <script>
-        $('#EntityId').on('change', function () {
-            var entityId = $(this).val();
-            var subEntityList = $('#SelectedTeams');
-
-            subEntityList.empty();
-            subEntityList.append('<option></option>');
-
-            if (entityId !== '') {
-                $.ajax({
-                    url: '/ExportBook/GetSubEn?entityId=' + entityId,
-                    success: function (subEntities) {
-                        $.each(subEntities, function (i, subEntity) {
-                            var item = $('<option></option>').attr("value", subEntity.value).text(subEntity.text);
-                            subEntityList.append(item);
-                        });
-                    },
-                    error: function () {
-                        showErrorMessage();
-                    }
-                });
-            }
-        });
-
-        // Function to dynamically add new file input to the 'head' container
+        // Add another file input (readings post their files as "ReadingFiles")
         function addFileInput() {
-            // Get the 'head' container
             var container = document.getElementById('head');
+            var block = document.createElement('div');
+            block.className = 'file-input-block';
 
-            // Create a new div to hold the input and label
-            var inputBlock = document.createElement('div');
-            inputBlock.classList.add('mb-3');
-
-            // Create label for new file input
-            var label = document.createElement('label');
-            label.classList.add('form-label');
-            label.innerText = 'اختر صور جديدة:';
-
-            // Create the new file input element
             var input = document.createElement('input');
             input.type = 'file';
             input.name = 'ReadingFiles';
-            input.classList.add('form-control');
+            input.className = 'form-control form-control-solid';
             input.multiple = true;
 
-            // Create a span for validation messages (if any)
-            var validationSpan = document.createElement('span');
-            validationSpan.classList.add('text-danger');
+            var remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'btn btn-icon btn-light-danger field-btn';
+            remove.title = 'ازالة';
+            remove.innerHTML = '<i class="bi bi-x-lg"></i>';
+            remove.onclick = function () { block.remove(); };
 
-            // Append the label, input, and validation span to the input block
-            inputBlock.appendChild(label);
-            inputBlock.appendChild(input);
-            inputBlock.appendChild(validationSpan);
-
-            // Append the new input block to the 'head' container
-            container.appendChild(inputBlock);
+            block.appendChild(input);
+            block.appendChild(remove);
+            container.appendChild(block);
         }
 
-        // Function to delete an image and remove it from the UI
+        // Mark an existing image for deletion and remove it from the UI
         function deleteImage(imageUrl, imageIndex) {
-            if (confirm('Are you sure you want to delete this image?')) {
-                // Track deleted images in hidden field
-                const deletedImagesInput = document.getElementById('DeletedFileUrls');
-                let deletedFileUrls = deletedImagesInput.value ? deletedImagesInput.value.split(',') : [];
-                deletedFileUrls.push(imageUrl);
-                deletedImagesInput.value = deletedFileUrls.join(',');
-
-                // Remove the image's UI element
-                var imageItem = document.getElementById('image-item-' + imageIndex);
-                if (imageItem) {
-                    imageItem.remove();
-                }
-            }
+            if (!confirm('هل تريد حذف هذه الصورة؟')) return;
+            var deleted = document.getElementById('DeletedFileUrls');
+            var urls = deleted.value ? deleted.value.split(',') : [];
+            urls.push(imageUrl);
+            deleted.value = urls.join(',');
+            var item = document.getElementById('image-item-' + imageIndex);
+            if (item) item.remove();
         }
     </script>
 }
