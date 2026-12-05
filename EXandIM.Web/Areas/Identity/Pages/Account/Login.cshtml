@@ -3,89 +3,204 @@
 
 @{
     Layout = null;
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = "تسجيل الدخول";
+    var hasModelErrors = ViewData.ModelState[string.Empty]?.Errors.Count > 0;
 }
 
 <!DOCTYPE html>
-
-<html>
-
+<html lang="ar" dir="rtl">
 <head>
-    <title>قسم الارشفة و التدقيق الالكتروني</title>
-    <link href="~/css/style.css" rel="stylesheet" />
-    <link href="~/css/style - login.css" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>تسجيل الدخول | قسم الارشفة و التدقيق الالكتروني</title>
+    <link rel="icon" href="~/favicon.ico" />
+    <script>
+        // Same storage key the main layout uses, so the choice is shared with the app
+        (function () {
+            var mode = localStorage.getItem("data-theme") || "light";
+            if (mode === "system") mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", mode);
+        })();
+    </script>
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
 </head>
-
 <body>
-    <div class="container">
-        <div class="">
-            <div class="container">
-                <div class="col-md-4 col-xs-12 hidden-sm hidden-xs">
-                    <div class="wrapper hidden-mobile">
-                        <div class="images-wrapper">
-                            <img class="notification" src="~/img/5.webp">
-                            <img class="chart" src="~/img/7.webp">
-                            <img class="calender" src="~/img/8.webp">
-                            <img class="chart-two" src="~/img/6.webp">
-                            <img class="task-one" src="~/img/4.webp">
-                            <img class="task-two" src="~/img/2.webp">
-                            <img class="task-three" src="~/img/3.webp">
-                            <img src="~/img/background.png">
-                        </div>
-                    </div>
+    <main class="login-shell">
+
+        <!-- Form side -->
+        <section class="form-panel">
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="تغيير المظهر" title="تغيير المظهر">
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+            </button>
+
+            <div class="login-card">
+                <div class="seal-wrap">
+                    <span class="halo" aria-hidden="true"></span>
+                    <img src="~/img/sjc.jpg" alt="شعار مجلس القضاء الأعلى" class="seal" />
                 </div>
-                <div class="col-md-6 formmar">
-                    <div class="login-content">
-                        <div class="anim">
-                            <form class="form w-100" novalidate="novalidate" id="kt_sign_in_form" method="post">
-                                <img src="~/img/sjc.jpg" class="animated-border" />
-                                <h3 style="font-size:185%;padding-bottom:10px" class="title">
-                                    مرحبا بكم في نظام </br>ادارة قسم الارشفة و التدقيق
-                                    الالكتروني
-                                </h3>
-                                <div class="input-div one">
-                                    <div class="i">
-                                        <i class="fas fa-user"></i>
-                                    </div>
-                                    <div class="div">
-                                        <h5>اسم المستخدم</h5>
-                                        <input type="text" name="UserName" class="form-control input" autocomplete="username"
-                                               aria-required="true">
-                                    </div>
-                                </div>
-                                <div class="input-div pass">
-                                    <div class="i">
-                                        <i class="fas fa-lock"></i>
-                                    </div>
-                                    <div class="div">
-                                        <h5>كلمه المرور</h5>
-                                        <input type="password" name="Password" class="form-control input"
-                                               autocomplete="current-password" aria-required="true" />
-                                    </div>
-                                </div>
-                                <div class="login-box">
-                                    <button type="submit">
-                                        <span></span>
-                                        <span></span>
-                                        <span></span>
-                                        <span></span>
-                                        تسجيل الدخول
-                                    </button>
-                                </div>
-                            </form>
+
+                <h1>نظام ادارة قسم الارشفة<br />و التدقيق الالكتروني</h1>
+                <p class="subtitle">مرحبا بكم، يرجى تسجيل الدخول للمتابعة</p>
+
+                <form method="post" asp-route-returnUrl="@Model.ReturnUrl" id="loginForm" novalidate>
+                    @if (hasModelErrors)
+                    {
+                        <div class="alert" role="alert">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+                            <div asp-validation-summary="ModelOnly"></div>
                         </div>
+                    }
+
+                    <div class="field">
+                        <label asp-for="Input.UserName">اسم المستخدم</label>
+                        <div class="control">
+                            <input asp-for="Input.UserName" autocomplete="username" placeholder="ادخل اسم المستخدم" autofocus />
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                        </div>
+                        <span asp-validation-for="Input.UserName" class="field-error"></span>
                     </div>
+
+                    <div class="field">
+                        <label asp-for="Input.Password">كلمة المرور</label>
+                        <div class="control">
+                            <input asp-for="Input.Password" autocomplete="current-password" placeholder="ادخل كلمة المرور" />
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                            <button type="button" class="toggle-pass" id="togglePass" aria-label="اظهار كلمة المرور">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Input.Password" class="field-error"></span>
+                    </div>
+
+                    <label class="remember">
+                        <input asp-for="Input.RememberMe" />
+                        تذكرني على هذا الجهاز
+                    </label>
+
+                    <button type="submit" class="btn-login" id="loginBtn">
+                        تسجيل الدخول
+                        <span class="spinner" aria-hidden="true"></span>
+                    </button>
+                </form>
+
+                <div class="form-foot">
+                    مجلس القضاء الأعلى &copy; @DateTime.Now.Year
                 </div>
             </div>
-        </div>
+        </section>
 
+        <!-- Brand side -->
+        <aside class="brand-panel" aria-hidden="true">
+            <div class="brand-top">
+                <img src="~/img/sjc.jpg" alt="" />
+                <div class="org">
+                    <strong>مجلس القضاء الأعلى</strong>
+                    جمهورية العراق
+                </div>
+            </div>
 
-    </div>
-    <script src="~/js/main.js"></script>
+            <div class="brand-body">
+                <h2>قسم الارشفة و التدقيق الالكتروني</h2>
+                <p>منصة موحدة لادارة الكتب الواردة والصادرة وأرشفتها وتدقيقها الكترونيا بسرعة ودقة.</p>
+                <!-- Animated dashboard mockup -->
+                <div class="mock-wrap">
+                <div class="preview mock">
+                    <div class="mock-side">
+                        @for (int i = 0; i < 6; i++)
+                        {
+                            <div class="side-item" style="--i:@i"><span class="ico"></span><span class="bar"></span></div>
+                        }
+                        <div class="side-avatars">
+                            <span class="av"></span>
+                            <span class="av av-2"></span>
+                        </div>
+                    </div>
 
+                    <div class="mock-main">
+                        <div class="cols">
+                            @for (int c = 0; c < 3; c++)
+                            {
+                                <div class="col">
+                                    <span class="pill" style="--i:@c"></span>
+                                    @for (int r = 0; r < 3; r++)
+                                    {
+                                        <div class="m-card" style="--i:@(c * 3 + r)">
+                                            <span class="sq @(c == 0 && r > 0 ? "gray" : "")"></span>
+                                            <span class="ln"><i></i><i></i></span>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            <div class="m-card moving">
+                                <span class="sq gold"></span>
+                                <span class="ln"><i></i><i></i></span>
+                            </div>
+                        </div>
 
+                        <div class="widgets">
+                            <div class="w-chart">
+                                <span class="b" style="--i:0;--a:.55;--b:.8"></span>
+                                <span class="b" style="--i:1;--a:.35;--b:.6"></span>
+                                <span class="b" style="--i:2;--a:.7;--b:.45"></span>
+                                <span class="b" style="--i:3;--a:.85;--b:1"></span>
+                                <span class="b" style="--i:4;--a:.6;--b:.75"></span>
+                            </div>
+                            <div class="w-pie">
+                                <div class="w-head"></div>
+                                <div class="pie-body">
+                                    <svg class="donut" viewBox="0 0 42 42">
+                                        <circle class="ring" cx="21" cy="21" r="15.915" />
+                                        <circle class="seg" cx="21" cy="21" r="15.915" style="--d:45 55;--o:25;--c:#3f7fd0;--i:0" />
+                                        <circle class="seg" cx="21" cy="21" r="15.915" style="--d:30 70;--o:-20;--c:#4fb3b0;--i:1" />
+                                        <circle class="seg" cx="21" cy="21" r="15.915" style="--d:17 83;--o:-50;--c:#a8cbee;--i:2" />
+                                        <circle class="seg" cx="21" cy="21" r="15.915" style="--d:8 92;--o:-67;--c:#e6b43c;--i:3" />
+                                    </svg>
+                                    <div class="legend">
+                                        <span style="--i:0;--c:#3f7fd0"></span>
+                                        <span style="--i:1;--c:#4fb3b0"></span>
+                                        <span style="--i:2;--c:#a8cbee"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="toast">
+                        <span class="t-ico">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                        </span>
+                        <span class="ln"><i></i><i></i></span>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div class="brand-foot">جميع الحقوق محفوظة</div>
+        </aside>
+    </main>
+
+    <script>
+        (function () {
+            var pass = document.getElementById('Input_Password');
+            var toggle = document.getElementById('togglePass');
+            toggle.addEventListener('click', function () {
+                var show = pass.type === 'password';
+                pass.type = show ? 'text' : 'password';
+                toggle.setAttribute('aria-label', show ? 'اخفاء كلمة المرور' : 'اظهار كلمة المرور');
+            });
+
+            document.getElementById('themeToggle').addEventListener('click', function () {
+                var root = document.documentElement;
+                var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                localStorage.setItem('data-theme', next);
+            });
+
+            document.getElementById('loginForm').addEventListener('submit', function () {
+                document.getElementById('loginBtn').classList.add('loading');
+            });
+        })();
+    </script>
 </body>
-
 </html>
-
